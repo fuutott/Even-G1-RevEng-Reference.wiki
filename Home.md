@@ -1,5 +1,12 @@
 # G1 AR Glasses Reverse Engineering Reference
 
+Information below is #Reverse-Engineering channel on [Even Realities Discord](https://discord.gg/SQAZhcyG) dumped into chatgpt
+
+Credits:
+[wbenny](https://github.com/wbenny)
+[meyskens](https://github.com/meyskens)
+[NyasakiAT](https://github.com/NyasakiAT)
+
 **Last Updated:** December 30, 2024
 
 ## Table of Contents
