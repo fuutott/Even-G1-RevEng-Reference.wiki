@@ -87,6 +87,14 @@ This repository contains reverse engineering insights, command structures, and n
 
 ## Bluetooth Low Energy (BLE) Communication
 
+The BLE GATT services UUIDs are:
+
+```
+public static final UUID UUID_SERVICE_NORDIC_UART = UUID.fromString("6e400001-b5a3-f393-e0a9-e50e24dcca9e");
+public static final UUID UUID_CHARACTERISTIC_NORDIC_UART_TX = UUID.fromString("6e400002-b5a3-f393-e0a9-e50e24dcca9e");
+public static final UUID UUID_CHARACTERISTIC_NORDIC_UART_RX = UUID.fromString("6e400003-b5a3-f393-e0a9-e50e24dcca9e");
+```
+
 ### ANCS (Apple Notification Center Service)
 
 - **Purpose:** Enables standard BLE devices to receive iOS notifications.  
@@ -150,13 +158,6 @@ Copy code
 ---
 
 ## Commands Overview
-
-The BLE GATT services UUIDs are:
-`public static final UUID UUID_SERVICE_NORDIC_UART = UUID.fromString("6e400001-b5a3-f393-e0a9-e50e24dcca9e");`
-`public static final UUID UUID_CHARACTERISTIC_NORDIC_UART_TX = UUID.fromString("6e400002-b5a3-f393-e0a9-e50e24dcca9e");`
-`public static final UUID UUID_CHARACTERISTIC_NORDIC_UART_RX = UUID.fromString("6e400003-b5a3-f393-e0a9-e50e24dcca9e");`
-
-These are utilized similar to a serial UART connection. Commands are broken into packets, generally leading with a command byte followed by the packet.
 
 ### General Commands
 
