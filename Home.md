@@ -75,6 +75,8 @@ This repository contains reverse engineering insights, command structures, and n
   - **IDA Pro** – Disassembling and analyzing firmware binaries.  
   - **Ghidra** – Recommended decompiler with aarch64 support.  
   - **Ghidra + nRF5340 DK** – Further analysis with specific hardware headers.
+    - https://docs.nordicsemi.com/bundle/ncs-latest/page/nrf/installation/install_ncs.html
+    - As of FW v1.4.5 the glasses are build against NRF Connect SDK v2.5.1 which can be installed directly from Nordic and the headers can be loaded into your decompiler of choice.
 
 - **Observations**  
   - Firmware is rich in debug strings (assisting in identifying modules).  
@@ -90,6 +92,7 @@ This repository contains reverse engineering insights, command structures, and n
 - **Purpose:** Enables standard BLE devices to receive iOS notifications.  
 - **Implementation:** Appears to be entirely in the G1 firmware.  
 - **Reference:** [Apple ANCS Spec](https://developer.apple.com/library/archive/documentation/CoreBluetooth/Reference/AppleNotificationCenterServiceSpecification/Specification/Specification.html)
+
 
 ### G1 Command Structure
 
@@ -147,6 +150,13 @@ Copy code
 ---
 
 ## Commands Overview
+
+The BLE GATT services UUIDs are:
+`public static final UUID UUID_SERVICE_NORDIC_UART = UUID.fromString("6e400001-b5a3-f393-e0a9-e50e24dcca9e");`
+`public static final UUID UUID_CHARACTERISTIC_NORDIC_UART_TX = UUID.fromString("6e400002-b5a3-f393-e0a9-e50e24dcca9e");`
+`public static final UUID UUID_CHARACTERISTIC_NORDIC_UART_RX = UUID.fromString("6e400003-b5a3-f393-e0a9-e50e24dcca9e");`
+
+These are utilized similar to a serial UART connection. Commands are broken into packets, generally leading with a command byte followed by the packet.
 
 ### General Commands
 
